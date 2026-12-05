@@ -2424,6 +2424,7 @@ def _define_module_for_target_variant_chipset(target, variant, chipset):
     )
 
     copts.append("-Wunused-but-set-parameter")
+    copts.append("-D__NO_FORTIFY")
     copts.append("-include")
     copts.append("$(location :{}_grep_defines)".format(tvc))
 
