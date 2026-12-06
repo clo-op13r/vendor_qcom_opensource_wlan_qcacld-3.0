@@ -172,6 +172,7 @@ endif
 endif
 
 # Conditionally create ini symbolic link
+ifneq ($(TARGET_WLAN_SKIP_INI_SYMLINK),true)
 ifeq ($(TARGET_BOARD_AUTO),true)
 $(call symlink-file,,$(TARGET_CFG_PATH)/WCNSS_qcom_cfg.ini,$(TARGET_FW_PATH)/WCNSS_qcom_cfg.ini)
 LOCAL_ADDITIONAL_DEPENDENCIES += $(TARGET_FW_PATH)/WCNSS_qcom_cfg.ini
@@ -181,6 +182,7 @@ ifneq ($(GENERIC_ODM_IMAGE),true)
 $(call symlink-file,,$(TARGET_CFG_PATH)/WCNSS_qcom_cfg.ini,$(TARGET_FW_PATH)/WCNSS_qcom_cfg.ini)
 LOCAL_ADDITIONAL_DEPENDENCIES += $(TARGET_FW_PATH)/WCNSS_qcom_cfg.ini
 $(call wlog,"generate soft link because GENERIC_ODM_IMAGE not true")
+endif
 endif
 endif
 
@@ -373,6 +375,7 @@ endif
 endif
 
 # Conditionally create ini symbolic link
+ifneq ($(TARGET_WLAN_SKIP_INI_SYMLINK),true)
 ifeq ($(TARGET_BOARD_AUTO),true)
 $(call symlink-file,,$(TARGET_CFG_PATH)/WCNSS_qcom_cfg.ini,$(TARGET_FW_PATH)/WCNSS_qcom_cfg.ini)
 LOCAL_ADDITIONAL_DEPENDENCIES += $(TARGET_FW_PATH)/WCNSS_qcom_cfg.ini
@@ -382,6 +385,7 @@ ifneq ($(GENERIC_ODM_IMAGE),true)
 $(call symlink-file,,$(TARGET_CFG_PATH)/WCNSS_qcom_cfg.ini,$(TARGET_FW_PATH)/WCNSS_qcom_cfg.ini)
 LOCAL_ADDITIONAL_DEPENDENCIES += $(TARGET_FW_PATH)/WCNSS_qcom_cfg.ini
 $(call wlog,"generate soft link because GENERIC_ODM_IMAGE not true")
+endif
 endif
 endif
 
