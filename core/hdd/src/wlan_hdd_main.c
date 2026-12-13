@@ -3459,6 +3459,7 @@ static void hdd_mon_turn_off_ps_and_wow(struct hdd_context *hdd_ctx)
 static int __hdd_mon_open(struct net_device *dev)
 {
 	int ret;
+	bool mon_wakelock_acquired = false;
 	struct hdd_adapter *adapter = WLAN_HDD_GET_PRIV_PTR(dev);
 	struct hdd_context *hdd_ctx = WLAN_HDD_GET_CTX(adapter);
 	struct bbm_params param = {0};
@@ -3511,6 +3512,7 @@ static int __hdd_mon_open(struct net_device *dev)
 		hdd_lpc_disable_powersave(hdd_ctx);
 		qdf_runtime_pm_prevent_suspend(
 			&hdd_ctx->runtime_context.monitor_mode);
+		mon_wakelock_acquired = true;
 	}
 
 	ret = hdd_set_mon_rx_cb(dev);
@@ -3524,6 +3526,12 @@ static int __hdd_mon_open(struct net_device *dev)
 		ucfg_dp_bbm_apply_independent_policy(hdd_ctx->psoc, &param);
 		ucfg_dp_set_current_throughput_level(hdd_ctx->psoc,
 						     PLD_BUS_WIDTH_VERY_HIGH);
+	} else if (mon_wakelock_acquired) {
+		qdf_runtime_pm_allow_suspend(
+			&hdd_ctx->runtime_context.monitor_mode);
+		hdd_lpc_enable_powersave(hdd_ctx);
+		qdf_wake_lock_release(&hdd_ctx->monitor_mode_wakelock,
+				      WIFI_POWER_EVENT_WAKELOCK_MONITOR_MODE);
 	}
 
 	return ret;
